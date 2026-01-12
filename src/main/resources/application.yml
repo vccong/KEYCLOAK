@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /iam
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/iam_db
+    username: iam_user
+    password: secret
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  redis:
+    redis:
+      url: redis://localhost:6379
+
+jwt:
+  access-token-validity-seconds: 900       # 15 phút
+  refresh-token-validity-seconds: 604800   # 7 ngày
+  issuer: http://localhost:8080/iam
+
+logging:
+  level:
+    root: INFO
+    com.example.iam: DEBUG
+  file:
+    name: logs/iam-server.log
+
+ldap:
+  enabled: true
+  url: ldap://localhost:389
+  base-dn: ou=users,dc=example,dc=com
+  user-dn-pattern: uid={0},ou=users,dc=example,dc=com
+  manager-dn: cn=admin,dc=example,dc=com
+  manager-password: adminpassword
+
+audit:
+  enabled: true
+  log-to-console: true
+  log-to-db: true
+
+security:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:4200
+    allowed-methods:
+      - GET
+      - POST
+      - PUT
+      - DELETE
+      - OPTIONS
+app:
+  max-login-attempts: 5
+  account-lock-duration-minutes: 30
+  otp-expiration-seconds: 300
+  key-rotation-days: 1
+  session-timeout-minutes: 60
+
